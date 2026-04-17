@@ -1,6 +1,7 @@
 package com.example.IDCard.jasper.Controller;
 
 import java.util.Date;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -78,17 +79,19 @@ public class jasperController {
         }
     }
 
-    @PostMapping(value = "/generate/dynamic", produces = MediaType.APPLICATION_PDF_VALUE)
-    public ResponseEntity<byte[]> generateReport(@RequestBody ReportRequest request) {
+    @PostMapping(value = "/generate/dynamic")
+    public ResponseEntity<?> generateReport(@RequestBody ReportRequest request) {
         try {
             byte[] pdfBytes = reportService.generateReport(request);
-            if (pdfBytes == null) {
-                return ResponseEntity.internalServerError().build();
-            }
             return ResponseEntity.ok()
                     .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report.pdf")
                     .contentType(MediaType.APPLICATION_PDF)
                     .body(pdfBytes);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+            return ResponseEntity.badRequest()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("error", e.getMessage()));
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.internalServerError().build();

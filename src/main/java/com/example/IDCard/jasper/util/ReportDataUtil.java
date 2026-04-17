@@ -9,12 +9,14 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeParseException;
-import java.util.Date;
 import java.util.Map;
+import java.util.Date;
+import java.util.regex.Pattern;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
 public class ReportDataUtil {
+    private static final Pattern HEX_COLOR = Pattern.compile("^#[0-9a-fA-F]{6}$");
 
     private static InputStream classpathStream(Class<?> clazz, String normalizedPath) {
         InputStream in = clazz.getResourceAsStream(normalizedPath);
@@ -61,6 +63,60 @@ public class ReportDataUtil {
         } catch (DateTimeParseException ex) {
             return fallback;
         }
+    }
+
+    public static Integer readInt(Map<String, Object> data, String key, Integer fallback) {
+        Object value = data.get(key);
+        if (value == null) {
+            return fallback;
+        }
+        if (value instanceof Number number) {
+            return number.intValue();
+        }
+        try {
+            return Integer.parseInt(String.valueOf(value).trim());
+        } catch (NumberFormatException ex) {
+            return fallback;
+        }
+    }
+
+    public static Boolean readBoolean(Map<String, Object> data, String key, Boolean fallback) {
+        Object value = data.get(key);
+        if (value == null) {
+            return fallback;
+        }
+        if (value instanceof Boolean bool) {
+            return bool;
+        }
+        String text = String.valueOf(value).trim();
+        if (text.isEmpty()) {
+            return fallback;
+        }
+        if ("true".equalsIgnoreCase(text)) {
+            return true;
+        }
+        if ("false".equalsIgnoreCase(text)) {
+            return false;
+        }
+        return fallback;
+    }
+
+    public static String readColor(Map<String, Object> data, String key, String fallback) {
+        String value = readString(data, key, fallback);
+        return HEX_COLOR.matcher(value).matches() ? value : fallback;
+    }
+
+    public static int[] resolvePageSize(String size, String orientation) {
+        String normalizedSize = (size == null ? "A4" : size.trim().toUpperCase());
+        String normalizedOrientation = (orientation == null ? "portrait" : orientation.trim().toLowerCase());
+        Map<String, int[]> sizes = Map.ofEntries(
+                Map.entry("A3_portrait", new int[] { 842, 1191 }),
+                Map.entry("A3_landscape", new int[] { 1191, 842 }),
+                Map.entry("A4_portrait", new int[] { 595, 842 }),
+                Map.entry("A4_landscape", new int[] { 842, 595 }),
+                Map.entry("A5_portrait", new int[] { 420, 595 }),
+                Map.entry("A5_landscape", new int[] { 595, 420 }));
+        return sizes.getOrDefault(normalizedSize + "_" + normalizedOrientation, new int[] { 595, 842 });
     }
 
     public static InputStream readImage(Class<?> clazz, Map<String, Object> data, String key, String fallbackPath) throws Exception {
