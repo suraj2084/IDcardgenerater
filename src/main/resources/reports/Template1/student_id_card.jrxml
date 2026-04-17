@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Enhanced School Student ID Card JasperReports Template -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="student_id_card" language="java" pageWidth="300" pageHeight="500" columnWidth="300"
+    leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0"
+    uuid="05b21d26-36db-443e-9872-d8b56731ee37">
+
+    <!-- Styles -->
+    <style name="cardBorder" mode="Opaque">
+        <box>
+            <pen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="boldLabel" fontName="Arial" fontSize="12" isBold="true" forecolor="#365065"/>
+    <style name="value" fontName="Arial" fontSize="12" forecolor="#232323"/>
+    <style name="studentName" fontName="Arial" fontSize="16" isBold="true" forecolor="#10223e"/>
+
+    <!-- Parameters -->
+    <parameter name="STUDENT_NAME" class="java.lang.String"/>
+    <parameter name="STUDENT_ID" class="java.lang.String"/>
+    <parameter name="CLASS" class="java.lang.String"/>
+    <parameter name="DOB" class="java.util.Date"/>
+    <parameter name="CONTACT" class="java.lang.String"/>
+    <parameter name="ADDRESS" class="java.lang.String"/>
+    <parameter name="PHOTO" class="java.io.InputStream"/>
+    <parameter name="BACKGROUND_IMAGE" class="java.io.InputStream"/>
+    <parameter name="ISSUE_DATE" class="java.util.Date"/>
+    <parameter name="EXPIRY_DATE" class="java.util.Date"/>
+
+    <!-- Light patterned background with slightly visible geometric figure -->
+    <background>
+        <band height="475" splitType="Stretch">
+            <image onErrorType="Blank" scaleImage="FillFrame">
+                <reportElement x="0" y="0" width="300" height="475"/>
+                <imageExpression><![CDATA[$P{BACKGROUND_IMAGE}]]></imageExpression>
+            </image>
+            <rectangle>
+                <reportElement x="0" y="0" width="300" height="475" style="cardBorder" mode="Transparent"/>
+            </rectangle>
+            <ellipse>
+                <reportElement x="60" y="155" width="180" height="170" forecolor="#e9ecf3" backcolor="#e9ecf3" mode="Transparent"/>
+            </ellipse>
+        </band>
+    </background>
+
+    <detail>
+        <band height="410">
+            <!-- Place all content inside the white middle area -->
+            <image>
+                <reportElement x="105" y="95" width="90" height="110" backcolor="#d1d7df" mode="Opaque"/>
+                <imageExpression><![CDATA[$P{PHOTO}]]></imageExpression>
+            </image>
+
+            <staticText>
+                <reportElement x="32" y="222" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Student Name:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="122" y="222" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{STUDENT_NAME}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="246" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Student ID:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="122" y="246" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{STUDENT_ID}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="270" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Class:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="122" y="270" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{CLASS}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="294" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[DOB:]]></text>
+            </staticText>
+            <textField pattern="yyyy-MM-dd">
+                <reportElement x="122" y="294" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{DOB}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="318" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Contact:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="122" y="318" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{CONTACT}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="342" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Address:]]></text>
+            </staticText>
+            <textField textAdjust="StretchHeight">
+                <reportElement x="122" y="342" width="150" height="24" style="value"/>
+                <textFieldExpression><![CDATA[$P{ADDRESS}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="370" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Issued:]]></text>
+            </staticText>
+            <textField pattern="yyyy-MM-dd">
+                <reportElement x="122" y="370" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{ISSUE_DATE}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="32" y="392" width="90" height="18" style="boldLabel"/>
+                <text><![CDATA[Valid Till:]]></text>
+            </staticText>
+            <textField pattern="yyyy-MM-dd">
+                <reportElement x="122" y="392" width="150" height="18" style="value"/>
+                <textFieldExpression><![CDATA[$P{EXPIRY_DATE}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+</jasperReport>

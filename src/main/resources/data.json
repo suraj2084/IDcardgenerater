@@ -1,0 +1,135 @@
+{
+  "data": {
+    "profile": {
+      "schoolName": "Sunshine Public School",
+      "schoolAddress": "123 School Lane, EduCity, State 123456",
+      "contactNumber": "+91-1234567890",
+      "principalName": "Mrs. Anita Sharma",
+      "schoolEmail": "info@sunshineps.edu",
+      "affiliationNumber": "AFFL-567890",
+      "website": "www.sunshineps.edu"
+    },
+    "studentList": [
+      {
+        "studentName": "Suraj Prakash",
+        "studentId": "STU123",
+        "studentClass": "B.Tech CSE",
+        "dob": "2003-03-21",
+        "contact": "+91-9999999999",
+        "address": "City, State",
+        "issueDate": "2023-10-01",
+        "expiryDate": "2024-10-01",
+        "photoImagePath": "images/suraj_photo.png",
+        "backgroundImagePath": "images/bg1.png"
+      },
+      {
+        "studentName": "Aditi Mehra",
+        "studentId": "STU124",
+        "studentClass": "B.Tech ECE",
+        "dob": "2002-07-18",
+        "contact": "+91-9888888888",
+        "address": "Sector 5, Citytown",
+        "issueDate": "2023-10-02",
+        "expiryDate": "2024-10-02",
+        "photoImagePath": "images/aditi_photo.png",
+        "backgroundImagePath": "images/bg2.png"
+      },
+      {
+        "studentName": "Rohit Singh",
+        "studentId": "STU125",
+        "studentClass": "B.Tech ME",
+        "dob": "2001-12-12",
+        "contact": "+91-9777777777",
+        "address": "Main Road, Villageville",
+        "issueDate": "2023-10-03",
+        "expiryDate": "2024-10-03",
+        "photoImagePath": "images/rohit_photo.png",
+        "backgroundImagePath": "images/bg3.png"
+      },
+      {
+        "studentName": "Pooja Joshi",
+        "studentId": "STU126",
+        "studentClass": "B.Tech IT",
+        "dob": "2003-01-05",
+        "contact": "+91-9666666666",
+        "address": "Colony Avenue, Midtown",
+        "issueDate": "2023-10-04",
+        "expiryDate": "2024-10-04",
+        "photoImagePath": "images/pooja_photo.png",
+        "backgroundImagePath": "images/bg2.png"
+      },
+      {
+        "studentName": "Ravinder Kaur",
+        "studentId": "STU127",
+        "studentClass": "B.Tech CSE",
+        "dob": "2002-03-14",
+        "contact": "+91-9555555555",
+        "address": "Subhash Nagar, Oldcity",
+        "issueDate": "2023-10-05",
+        "expiryDate": "2024-10-05",
+        "photoImagePath": "images/ravinder_photo.png",
+        "backgroundImagePath": "images/bg1.png"
+      },
+      {
+        "studentName": "Mohit Agarwal",
+        "studentId": "STU128",
+        "studentClass": "B.Tech ECE",
+        "dob": "2001-08-25",
+        "contact": "+91-9444444444",
+        "address": "Green Park, Newtown",
+        "issueDate": "2023-10-06",
+        "expiryDate": "2024-10-06",
+        "photoImagePath": "images/mohit_photo.png",
+        "backgroundImagePath": "images/bg3.png"
+      },
+      {
+        "studentName": "Nikita Verma",
+        "studentId": "STU129",
+        "studentClass": "B.Tech ME",
+        "dob": "2003-11-10",
+        "contact": "+91-9333333333",
+        "address": "Rose Colony, Eastend",
+        "issueDate": "2023-10-07",
+        "expiryDate": "2024-10-07",
+        "photoImagePath": "images/nikita_photo.png",
+        "backgroundImagePath": "images/bg2.png"
+      },
+      {
+        "studentName": "Saurabh Dubey",
+        "studentId": "STU130",
+        "studentClass": "B.Tech IT",
+        "dob": "2002-04-28",
+        "contact": "+91-9222222222",
+        "address": "Hill Road, Uptown",
+        "issueDate": "2023-10-08",
+        "expiryDate": "2024-10-08",
+        "photoImagePath": "images/saurabh_photo.png",
+        "backgroundImagePath": "images/bg1.png"
+      },
+      {
+        "studentName": "Simran Chawla",
+        "studentId": "STU131",
+        "studentClass": "B.Tech CSE",
+        "dob": "2001-09-16",
+        "contact": "+91-9111111111",
+        "address": "Lakeview Street, Downtown",
+        "issueDate": "2023-10-09",
+        "expiryDate": "2024-10-09",
+        "photoImagePath": "images/simran_photo.png",
+        "backgroundImagePath": "images/bg3.png"
+      },
+      {
+        "studentName": "Aman Kumar",
+        "studentId": "STU132",
+        "studentClass": "B.Tech ECE",
+        "dob": "2003-02-02",
+        "contact": "+91-9000000000",
+        "address": "Palm Residency, Cityville",
+        "issueDate": "2023-10-10",
+        "expiryDate": "2024-10-10",
+        "photoImagePath": "images/aman_photo.png",
+        "backgroundImagePath": "images/bg2.png"
+      }
+    ]
+  }
+}
